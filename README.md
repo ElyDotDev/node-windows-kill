@@ -1,5 +1,13 @@
 # node-windows-kill
-[![NPM version](https://img.shields.io/npm/v/windows-kill.svg)](https://www.npmjs.com/package/windows-kill) [![Build Status](https://travis-ci.org/alirdn/node-windows-kill.svg?branch=master)](https://travis-ci.org/alirdn/node-windows-kill) [![Build status](https://ci.appveyor.com/api/projects/status/ckerpyyjyuxyoija?svg=true)](https://ci.appveyor.com/project/alirdn/node-windows-kill) [![codecov](https://codecov.io/gh/alirdn/node-windows-kill/branch/master/graph/badge.svg?)](https://codecov.io/gh/alirdn/node-windows-kill) [![Known Vulnerabilities](https://snyk.io/test/github/alirdn/node-windows-kill/badge.svg?targetFile=package.json)](https://snyk.io/test/github/alirdn/node-windows-kill?targetFile=package.json) [![GitHub license](https://img.shields.io/github/license/alirdn/node-windows-kill.svg)](https://github.com/alirdn/node-windows-kill/blob/master/LICENSE)
+
+> [!IMPORTANT]
+> **windows-kill 0.3 is no longer developed, and this repository is deprecated.** windows-kill continues as **4.x**, at [github.com/ElyDotDev/windows-kill](https://github.com/ElyDotDev/windows-kill): one process at a time, any console, waits and forced ends, process trees, and packages for Node.js, Python, Rust, Go and .NET.
+>
+> Moving from 0.3 to 4 needs no code change: 4.x keeps the 0.3 interface, with deprecation warnings. See [Upgrading from 0.3](https://github.com/ElyDotDev/windows-kill/tree/develop/bindings/node#upgrading-from-03).
+>
+> 0.3.4 is 0.3.3 unchanged, except that it downloads its prebuilt binaries from `github.com/ElyDotDev/node-windows-kill`, the repository's current home, instead of the old `alirdn` address.
+
+[![NPM version](https://img.shields.io/npm/v/windows-kill.svg)](https://www.npmjs.com/package/windows-kill)
 
 Enhance node's ```process.kill``` to support signals in Windows
 
@@ -18,7 +26,7 @@ $ npm install windows-kill
 Sending signal to another process, just by knowing it's PID, is not available at Windows OS. It's a POSIX OSes feature. But, sending signal to other process, for telling it that something is going to happen to you, is a way to give other process some time for graceful shutdown/restart. windows-kill tries to fix this issue by bringing the ability to send signals, ```SIGINT``` and ```SIGBREAK```, to another process by **PID**.
 
 ## How it works?
-To read a detailed info please visit [windows-kill-library Readme](https://github.com/alirdn/windows-kill/tree/master/windows-kill-library#how-it-works).
+To read a detailed info please visit [windows-kill-library Readme](https://github.com/ElyDotDev/windows-kill#readme).
 
 ### Limitations
 To send the signal, **windows-kill** at first send a same signal to the process that is calling it, to find a thread address. Then the founded address is used to send the real signal. Because of this, the process that is sending the signal will get the same signal too. But windows-kill register a signal handle during this procedure, so the process will not terminate. But if the process that is sending signal has child process, or is a child process of another process, sending signal will trigger the signal handles in other process in the same process group. And the default behavior of Windows console/application in case of getting a ```SIGINT``` or ```SIGBREAK```, is to terminate.
@@ -170,7 +178,7 @@ if (cluster.isMaster) {
 ```
 
 ## Contributing
-We love contributions from everyone. Please read [Contributing guide](https://github.com/alirdn/node-windows-kill/blob/master/CONTRIBUTING.md).
+We love contributions from everyone. Please read [Contributing guide](https://github.com/ElyDotDev/node-windows-kill/blob/master/CONTRIBUTING.md).
 
 ## License
-[MIT](https://github.com/alirdn/node-windows-kill/blob/master/LICENSE)
+[MIT](https://github.com/ElyDotDev/node-windows-kill/blob/master/LICENSE)
