@@ -1,6 +1,6 @@
 {
   "name": "windows-kill",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Sending signals on Windows OS",
   "keywords": [
     "windows",
@@ -11,13 +11,13 @@
     "sigint"
   ],
   "license": "MIT",
-  "homepage": "https://github.com/alirdn/node-windows-kill#readme",
+  "homepage": "https://github.com/ElyDotDev/windows-kill#readme",
   "bugs": {
-    "url": "https://github.com/alirdn/node-windows-kill/issues"
+    "url": "https://github.com/ElyDotDev/windows-kill/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alirdn/node-windows-kill.git"
+    "url": "git+https://github.com/ElyDotDev/node-windows-kill.git"
   },
   "author": {
     "name": "Alireza Dabiri Nejad / alirdn",
@@ -48,8 +48,9 @@
   "binary": {
     "module_name": "windows-kill",
     "module_path": "./lib/binding/",
-    "host": "https://github.com/alirdn/node-windows-kill/releases/download/",
-    "remote_path": "{version}"
+    "host": "https://github.com/ElyDotDev/node-windows-kill/releases/download/",
+    "remote_path": "0.3.3",
+    "package_name": "{module_name}-v0.3.3-{node_abi}-{platform}-{arch}.tar.gz"
   },
   "ava": {
     "files": [
